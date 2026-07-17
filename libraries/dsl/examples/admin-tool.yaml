@@ -1,0 +1,9 @@
+# TODO: tier-2 reference service.yaml for admin-tool.
+service: admin-tool
+tier: 2
+descriptor:
+  team: ops
+  oncall: pd:ops-primary
+  slack_channel: "#ops-oncall"
+  runbook_url: https://runbooks.scape-labs.com/admin-tool
+egress: []

@@ -1,7 +1,9 @@
 go 1.24
 
 use (
-	./libraries
+	./libraries/dsl
+	./libraries/kit
+	./protos/codegen
 	./services/service-bulksms
 	./services/service-dura
 	./services/service-flow

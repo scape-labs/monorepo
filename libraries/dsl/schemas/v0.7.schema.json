@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scape-labs.com/schemas/service/v0.7.json",
+  "title": "scape-labs service (v0.7)",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "service": { "type": "string" },
+    "tier":    { "type": "integer", "minimum": 0, "maximum": 2 }
+  },
+  "required": ["service", "tier"]
+}

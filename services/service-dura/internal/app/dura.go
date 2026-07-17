@@ -7,7 +7,7 @@ package app
 import (
 	"context"
 
-	"github.com/scape-labs/platform/kit/server"
+	"github.com/scape-labs/monorepo/libraries/kit/server"
 )
 
 // Service is the composition root for dura.

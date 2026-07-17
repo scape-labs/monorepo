@@ -1,0 +1,13 @@
+// ledger/v1/balance_definition.proto
+//
+// TODO: move real definitions from the ledger service.
+
+syntax = "proto3";
+
+package ledger.v1;
+
+// BalanceDefinition describes how to compute a balance from postings.
+message BalanceDefinition {
+  // TODO: fields (id, account_selector, expression).
+  string id = 1;
+}

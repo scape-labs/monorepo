@@ -31,17 +31,19 @@ cd services/service-<name>
 go mod init github.com/scape-labs/monorepo/services/service-<name>
 ```
 
-Add the platform `replace` directive for local dev:
+Add the kit dependency (kit lives in this repo — see ADR 0002):
 
 ```go
-replace github.com/scape-labs/platform => ../../platform
+require github.com/scape-labs/monorepo/libraries/kit v0.0.0
+
+replace github.com/scape-labs/monorepo/libraries/kit => ../../libraries/kit
 ```
 
-(Remove before tagging a release — CI substitutes the upstream version.)
+Then add the module to the root `go.work` `use` block.
 
 ## 4. Write `service.yaml`
 
-Use the v0.8 schema from `platform/dsl`. See [`docs/templates/service.yaml`](../../docs/templates/service.yaml) for a minimal example.
+Use the v0.8 schema from `libraries/dsl` (validate with `make validate`). See [`docs/templates/service.yaml`](../../docs/templates/service.yaml) for a minimal example.
 
 ## 5. Add CODEOWNERS
 

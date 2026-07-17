@@ -3,7 +3,7 @@ package app
 import (
 	"net/http"
 
-	"github.com/scape-labs/platform/kit/server"
+	"github.com/scape-labs/monorepo/libraries/kit/server"
 )
 
 // Routes groups every HTTP route bulksms exposes.

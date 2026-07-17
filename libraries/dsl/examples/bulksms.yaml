@@ -1,0 +1,11 @@
+# TODO: tier-1 reference service.yaml for bulksms.
+service: bulksms
+tier: 1
+descriptor:
+  team: messaging
+  oncall: pd:messaging-primary
+  slack_channel: "#messaging-oncall"
+  runbook_url: https://runbooks.scape-labs.com/bulksms
+egress:
+  - name: smsc
+    targets: ["smpp.smsc.example.com:2775"]

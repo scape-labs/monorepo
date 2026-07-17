@@ -1,0 +1,19 @@
+// common/v1/pagination.proto
+//
+// TODO: switch to cursor-based pagination; today this is offset-based.
+
+syntax = "proto3";
+
+package common.v1;
+
+// PageRequest is the standard pagination request envelope.
+message PageRequest {
+  int32 offset = 1;
+  int32 limit = 2;
+}
+
+// PageResponse is the standard pagination response envelope.
+message PageResponse {
+  int32 total = 1;
+  string next_offset = 2;
+}

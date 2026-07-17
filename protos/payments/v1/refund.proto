@@ -1,0 +1,13 @@
+// payments/v1/refund.proto
+//
+// TODO: move real definitions from the payments service.
+
+syntax = "proto3";
+
+package payments.v1;
+
+// Refund represents a refund issued against a previously-captured payment.
+message Refund {
+  // TODO: fields (id, payment_id, amount, reason, status).
+  string id = 1;
+}

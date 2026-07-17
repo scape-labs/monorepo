@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scape-labs.com/schemas/service/v0.8.json",
+  "title": "scape-labs service (v0.8)",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "service": { "type": "string" },
+    "tier":    { "type": "integer", "minimum": 0, "maximum": 2 },
+    "descriptor": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "team":          { "type": "string" },
+        "oncall":        { "type": "string" },
+        "slack_channel": { "type": "string" },
+        "runbook_url":   { "type": "string", "format": "uri" },
+        "slos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "name":        { "type": "string" },
+              "description": { "type": "string" },
+              "sli":         { "type": "string" },
+              "objective":   { "type": "number", "minimum": 0, "maximum": 1 },
+              "window":      { "type": "string" }
+            },
+            "required": ["name", "sli", "objective", "window"]
+          }
+        }
+      },
+      "required": ["team", "oncall"]
+    },
+    "egress": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name":    { "type": "string" },
+          "targets": { "type": "array", "items": { "type": "string" } }
+        },
+        "required": ["name", "targets"]
+      }
+    }
+  },
+  "required": ["service", "tier", "descriptor"]
+}

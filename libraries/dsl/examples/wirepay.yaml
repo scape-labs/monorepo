@@ -1,0 +1,21 @@
+# TODO: tier-0 reference service.yaml for wirepay.
+#
+# Replace with a real example that exercises every block of v0.8
+# (descriptor, egress, cronfig, alerts).
+service: wirepay
+tier: 0
+descriptor:
+  team: payments
+  oncall: pd:payments-primary
+  slack_channel: "#payments-oncall"
+  runbook_url: https://runbooks.scape-labs.com/wirepay
+  slos:
+    - name: payment-success-rate
+      sli: sum(rate(successful_payments[5m]))
+      objective: 0.999
+      window: 30d
+egress:
+  - name: postgres
+    targets: ["postgres.svc.cluster.local:5432"]
+  - name: kafka
+    targets: ["kafka.svc.cluster.local:9092"]

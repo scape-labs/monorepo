@@ -1,0 +1,14 @@
+# buf.build module config for the scape-labs platform protos.
+#
+# TODO: replace version pins once the platform BSR is created.
+
+version: v2
+modules:
+  - path: .
+    name: buf.build/scape-labs/platform
+lint:
+  use:
+    - STANDARD
+breaking:
+  use:
+    - FILE

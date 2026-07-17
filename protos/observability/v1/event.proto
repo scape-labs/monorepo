@@ -1,0 +1,15 @@
+// observability/v1/event.proto
+//
+// TODO: align with the existing warehouse ingest schema; today this is a
+// placeholder.
+
+syntax = "proto3";
+
+package observability.v1;
+
+// Event is the envelope every warehouse event conforms to.
+message Event {
+  // TODO: fields (id, type, source, occurred_at, payload).
+  string id = 1;
+  string type = 2;
+}
