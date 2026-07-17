@@ -12,8 +12,11 @@
 /.github/workflows/release.yml             @scape-labs/platform
 /.golangci.yml                             @scape-labs/platform
 
-# Shared libs
+# Shared libraries (kit = framework, dsl = deployment DSL) + proto contracts
 /libraries/                                @scape-labs/platform
+/libraries/kit/                            @scape-labs/platform
+/libraries/dsl/                            @scape-labs/platform
+/protos/                                   @scape-labs/platform
 
 # Per-service CODEOWNERS take precedence over this file.
 /services/service-bulksms/                 @scape-labs/team-bulksms
@@ -22,9 +25,9 @@
 /services/service-flow/                    @scape-labs/team-flow
 /services/service-flow-ussd/               @scape-labs/team-flow
 
-# Per-UI CODEOWNERS (UIs use a separate file)
-/ui/bulksms-ui/                            @scape-labs/team-bulksms
-/ui/bulksms-admin-ui/                      @scape-labs/team-bulksms
-/ui/wirepay-ui/                            @scape-labs/team-wirepay
-/ui/dura-ui/                               @scape-labs/team-dura
-/ui/flow-ui/                               @scape-labs/team-flow
+# Per-UI owners (UIs live under services/, same as backends)
+/services/bulksms-ui/                      @scape-labs/team-bulksms
+/services/bulksms-admin-ui/                @scape-labs/team-bulksms
+/services/wirepay-ui/                      @scape-labs/team-wirepay
+/services/dura-ui/                         @scape-labs/team-dura
+/services/flow-ui/                         @scape-labs/team-flow

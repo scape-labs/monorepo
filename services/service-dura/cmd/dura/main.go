@@ -6,7 +6,7 @@ package main
 import (
 	"log/slog"
 
-	"github.com/scape-labs/platform/kit/server"
+	"github.com/scape-labs/monorepo/libraries/kit/server"
 	// TODO: import other kit packages
 )
 

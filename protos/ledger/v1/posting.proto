@@ -1,0 +1,16 @@
+// ledger/v1/posting.proto
+//
+// TODO: move real definitions from the ledger service.
+
+syntax = "proto3";
+
+package ledger.v1;
+
+import "common/v1/money.proto";
+
+// Posting is one side of a double-entry ledger posting.
+message Posting {
+  // TODO: fields (account, amount, side).
+  string account = 1;
+  common.v1.Money amount = 2;
+}

@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 
-	"github.com/scape-labs/monorepo/libraries/idgen"
+	"github.com/scape-labs/monorepo/libraries/kit/idgen"
 )
 
 // PGStore is the Postgres implementation of Store.

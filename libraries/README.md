@@ -1,22 +1,12 @@
-# libraries
+# libraries/
 
-Internal Go libs shared across the services in this monorepo.
+Self-contained libraries and CLIs only — **never domain code**. Exactly two
+entries (ADR 0002):
 
-This is **not** the same as the platform repo. The platform repo owns the
-framework (`kit/`, `dsl/`, `compiler/`). This `libraries/` tree owns domain types
-that are common to multiple services but not generic enough to belong in `kit/`.
+| Entry | What it is |
+| --- | --- |
+| [`kit/`](kit/) | Shared Go framework: server, broker, database, auth, observability, cron, config — plus the platform primitives `money`, `tenant`, `auditlog`, `idgen`. |
+| [`dsl/`](dsl/) | `service.yaml` v0.8 toolchain: schema, parser, validator, compiler, and the `dsl` CLI (`cmd/dsl`). |
 
-## Layout
-
-| Package       | Purpose                                              |
-| ------------- | ---------------------------------------------------- |
-| `money/`      | Money type with currency + minor units (no float).   |
-| `tenant/`     | Tenant resolver — every request carries a tenant.    |
-| `auditlog/`   | Emits audit events to the AMQP audit exchange.       |
-| `idgen/`      | Flake-style 64-bit ID generator.                     |
-
-## When to add to `libraries/` vs `services/<svc>/`
-
-- **Add to `libraries/`** when ≥2 services need the same type/function and the dependency would otherwise be a copy-paste.
-- **Keep in the service** when it's clearly local to one bounded context.
-- **Promote to platform `kit/`** when it's generic enough to be reusable by non-scape-labs consumers of the platform.
+Adding a third entry requires an ADR. Domain code belongs in the owning
+service; shared *contracts* belong in `/protos`.

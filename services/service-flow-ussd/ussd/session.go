@@ -9,7 +9,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/scape-labs/monorepo/libraries/idgen"
+	"github.com/scape-labs/monorepo/libraries/kit/idgen"
 )
 
 // Session is one in-progress USSD session.

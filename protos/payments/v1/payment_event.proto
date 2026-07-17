@@ -1,0 +1,17 @@
+// payments/v1/payment_event.proto
+//
+// TODO: move real definitions from the payments service; align with the
+// existing message names to keep Kafka topic compatibility.
+
+syntax = "proto3";
+
+package payments.v1;
+
+import "common/v1/money.proto";
+
+// PaymentEvent represents a single state change of a payment.
+message PaymentEvent {
+  // TODO: fields (id, status, amount, occurred_at, …).
+  string id = 1;
+  common.v1.Money amount = 2;
+}

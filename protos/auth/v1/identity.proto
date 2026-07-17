@@ -1,0 +1,13 @@
+// auth/v1/identity.proto
+//
+// TODO: move real definitions from kit/auth (JWT claims shape).
+
+syntax = "proto3";
+
+package auth.v1;
+
+// Identity represents an authenticated principal.
+message Identity {
+  // TODO: fields (subject, tenant, scopes, raw_claims).
+  string subject = 1;
+}

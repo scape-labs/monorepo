@@ -9,7 +9,7 @@ package workflow
 import (
 	"context"
 
-	"github.com/scape-labs/monorepo/libraries/idgen"
+	"github.com/scape-labs/monorepo/libraries/kit/idgen"
 )
 
 // Workflow is the persisted form of a workflow definition.

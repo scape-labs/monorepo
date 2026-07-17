@@ -3,7 +3,7 @@ package service
 import (
 	"context"
 
-	"github.com/scape-labs/monorepo/libraries/idgen"
+	"github.com/scape-labs/monorepo/libraries/kit/idgen"
 )
 
 // Store is the data-access boundary for wirepay.

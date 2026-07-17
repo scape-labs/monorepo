@@ -1,6 +1,7 @@
 # Workspace CI workflow.
-# Uses the reusable workflows from github.com/scape-labs/ci-actions.
-# TODO: split per-service matrices once the monorepo grows.
+# Uses the reusable workflows from github.com/scape-labs/platform (which
+# absorbed the old scape-labs/ci-actions repo — see docs/adrs/0002).
+# TODO: add change detection (dorny/paths-filter) so only affected modules build.
 
 name: ci
 
@@ -10,35 +11,41 @@ on:
   pull_request:
 
 jobs:
-  lint:
-    uses: scape-labs/ci-actions/.github/workflows/go-lint.yml@v1
-
-  test:
-    uses: scape-labs/ci-actions/.github/workflows/go-test.yml@v1
+  go-ci:
+    strategy:
+      fail-fast: false
+      matrix:
+        module:
+          - libraries/kit
+          - libraries/dsl
+          - protos/codegen
+          - services/service-bulksms
+          - services/service-wirepay
+          - services/service-dura
+          - services/service-flow
+          - services/service-flow-ussd
+    uses: scape-labs/platform/.github/workflows/reusable-go-ci.yml@v1
     with:
+      go-version: "1.24"
+      working-directory: ${{ matrix.module }}
+
+  dsl-validate:
+    strategy:
+      fail-fast: false
       matrix:
         service:
-          - service.bulksms
-          - service.wirepay
-          - service.dura
-          - service.flow
-          - service.flow-ussd
-
-  build:
-    needs: [lint, test]
-    uses: scape-labs/ci-actions/.github/workflows/go-build.yml@v1
+          - service-bulksms
+          - service-wirepay
+          - service-dura
+          - service-flow
+          - service-flow-ussd
+    uses: scape-labs/platform/.github/workflows/reusable-dsl-validate.yml@v1
     with:
-      matrix:
-        service:
-          - service.bulksms
-          - service.wirepay
-          - service.dura
-          - service.flow
-          - service.flow-ussd
+      service-yaml: services/${{ matrix.service }}/service.yaml
 
   ui-build:
-    uses: scape-labs/ci-actions/.github/workflows/ui-build.yml@v1
-    with:
+    strategy:
+      fail-fast: false
       matrix:
         ui:
           - bulksms-ui
@@ -46,3 +53,6 @@ jobs:
           - wirepay-ui
           - dura-ui
           - flow-ui
+    uses: scape-labs/platform/.github/workflows/reusable-ui-build.yml@v1
+    with:
+      working-directory: services/${{ matrix.ui }}

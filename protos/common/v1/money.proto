@@ -1,0 +1,17 @@
+// common/v1/money.proto
+//
+// TODO: add validation annotations (buf validate) once the platform pins
+// protoc-gen-validate.
+
+syntax = "proto3";
+
+package common.v1;
+
+// Money represents a monetary amount.
+//
+// minor_units is the count of the currency's smallest unit (e.g. cents for
+// USD). currency is an ISO-4217 alpha-3 code.
+message Money {
+  int64 minor_units = 1;
+  string currency = 2;
+}
